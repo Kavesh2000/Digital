@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Onit Microfinance Bank</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Onit Microfinance Bank</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="account-opening.html">Account Opening</a></li>
+                <li><a href="loan-request.html">Loan Request</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>We're here to help! Reach out to us with any questions or concerns</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3>📞 Phone</h3>
+                        <p><strong>Customer Support:</strong><br>+254709567000<br><br><strong>Hours:</strong><br>Monday - Friday: 8 AM - 8 PM<br>Saturday: 9 AM - 5 PM<br>Sunday: Closed</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>📧 Email</h3>
+                        <p><strong>General Inquiry:</strong><br>info@onitmicrofinance.com<br><br><strong>Account Opening:</strong><br>accountopening@bank.com<br><br><strong>Loan Requests:</strong><br>loanrequests@bank.com</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🏢 Headquarters</h3>
+                        <p>Onit Microfinance Bank<br>P.O. Box 12345<br>Nairobi<br>Kenya</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🔐 Security</h3>
+                        <p>For security concerns or fraud reporting:<br><br>📞 +254709567000<br>📧 security@onitmicrofinance.com</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-container">
+                    <h2>Send us a Message</h2>
+                    <form id="contactForm" class="application-form">
+                        <div class="form-group">
+                            <label for="contactName">Your Name *</label>
+                            <input type="text" id="contactName" name="name" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone" name="phone">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <select id="contactSubject" name="subject" required>
+                                <option value="">-- Select Subject --</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="account">Account Issue</option>
+                                <option value="loan">Loan Application</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="security">Security Concern</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" name="message" rows="6" required></textarea>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="contactPrivacy" name="privacyAccept" required>
+                            <label for="contactPrivacy">I agree to the Privacy Policy *</label>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+
+                        <div id="statusMessage" class="status-message" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Onit Microfinance Bank is a leading microfinance institution committed to providing secure, accessible financial services to underserved communities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@onitmicrofinance.com<br>Phone: +254709567000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Onit Microfinance Bank. All rights reserved. | Secure Microfinance Solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="form-handler.js"></script>
+</body>
+</html>

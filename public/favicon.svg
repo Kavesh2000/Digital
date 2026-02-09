@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background -->
+  <rect width="200" height="200" fill="white"/>
+  
+  <!-- Blue circle (dot on i) -->
+  <circle cx="140" cy="40" r="22" fill="#0ea5e9"/>
+  
+  <!-- Black 'o' -->
+  <circle cx="40" cy="120" r="35" fill="none" stroke="#1a1a1a" stroke-width="18"/>
+  
+  <!-- Black 'm' -->
+  <g fill="#1a1a1a">
+    <rect x="90" y="70" width="18" height="110" rx="9"/>
+    <circle cx="105" cy="105" r="28" fill="none" stroke="#1a1a1a" stroke-width="18"/>
+    <circle cx="145" cy="105" r="28" fill="none" stroke="#1a1a1a" stroke-width="18"/>
+  </g>
+  
+  <!-- Black 'i' (vertical line) -->
+  <rect x="155" y="70" width="18" height="110" rx="9" fill="#1a1a1a"/>
+  
+  <!-- Black cross/plus on 't' -->
+  <g fill="#1a1a1a" transform="translate(180, 100)">
+    <rect x="-8" y="-24" width="16" height="48" rx="8"/>
+    <rect x="-24" y="-8" width="48" height="16" rx="8"/>
+  </g>
+</svg>
