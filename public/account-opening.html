@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Opening - Digital Bank</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Account Opening - Onit Microfinance Bank</title>
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="shortcut icon" href="/favicon.svg?v=2">
+    <meta name="theme-color" content="#0ea5e9">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,6 +30,8 @@
         <h1>Open Your Account Today</h1>
         <p>Start your banking journey with Digital Bank - it only takes a few minutes</p>
     </section>
+
+    <!-- (Map moved to Contact page) -->
 
     <!-- Form Section -->
     <section class="form-section">
@@ -66,6 +70,44 @@
                                 <label for="nationality">Nationality *</label>
                                 <input type="text" id="nationality" name="nationality" required>
                                 <span class="error-message"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Selfie Verification -->
+                    <fieldset>
+                        <legend>Selfie Verification</legend>
+                        <div class="form-group">
+                            <label>Take a selfie for identity verification (optional but recommended)</label>
+                            <div style="display:flex;gap:0.5rem;flex-direction:column;">
+                                <div>
+                                    <button type="button" id="openCameraBtn" class="btn btn-secondary">Open Camera</button>
+                                    <button type="button" id="captureSelfieBtn" class="btn btn-primary" style="display:none;">Capture Selfie</button>
+                                </div>
+                                <video id="selfieVideo" autoplay playsinline style="display:none; width:100%; max-width:320px; border-radius:8px; border:1px solid var(--gray-200);"></video>
+                                <img id="selfiePreview" alt="Selfie preview" style="display:none; width:100%; max-width:320px; border-radius:8px; border:1px solid var(--gray-200);" />
+                                <input type="file" id="selfieFileInput" accept="image/*" capture="user" style="margin-top:0.5rem;">
+                                <input type="hidden" id="selfieData" name="selfie" value="">
+                                <small class="muted">If your browser doesn't support camera access, you can upload a photo instead.</small>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Location (Geolocation) -->
+                    <fieldset>
+                        <legend>Location</legend>
+                        <div class="form-group">
+                            <label>Capture your current location (optional)</label>
+                            <div style="display:flex;gap:0.5rem;flex-direction:column;">
+                                <div>
+                                    <button type="button" id="getLocationBtn" class="btn btn-secondary">Get Current Location</button>
+                                </div>
+                                <div id="locationDisplay" style="font-size:0.95rem;color:var(--gray-600);">Location not captured</div>
+                                <input type="hidden" id="latitude" name="latitude" value="">
+                                <input type="hidden" id="longitude" name="longitude" value="">
+                                <input type="hidden" id="locationAccuracy" name="locationAccuracy" value="">
+                                <input type="hidden" id="locationTimestamp" name="locationTimestamp" value="">
+                                <small class="muted">Click the button to share your approximate location. This helps speed up identity verification.</small>
                             </div>
                         </div>
                     </fieldset>

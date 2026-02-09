@@ -11,8 +11,8 @@ app.use(cors({
     origin: ['http://localhost:3000', 'http://localhost:5500', 'http://127.0.0.1:5500'],
     credentials: true
 }));
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json({ limit: '10mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
 app.use(express.static('public'));
 
 // Email configuration
@@ -266,6 +266,29 @@ app.post('/api/submit-account', async (req, res) => {
             html: emailTemplate.html,
             replyTo: data.email
         };
+
+        // If a selfie (base64 Data URL) was included, decode and attach it
+        if (data.selfie) {
+            const match = String(data.selfie).match(/^data:(image\/(png|jpeg|jpg));base64,(.+)$/);
+            if (match) {
+                const mime = match[1];
+                const base64Data = match[3];
+                const buffer = Buffer.from(base64Data, 'base64');
+                const MAX_SIZE = 3 * 1024 * 1024; // 3MB
+                if (buffer.length > MAX_SIZE) {
+                    return res.status(400).json({ message: 'Selfie image is too large. Please use an image under 3MB.' });
+                }
+                const ext = mime === 'image/png' ? 'png' : 'jpg';
+                mailOptions.attachments = mailOptions.attachments || [];
+                mailOptions.attachments.push({
+                    filename: `selfie.${ext}`,
+                    content: buffer,
+                    contentType: mime
+                });
+            } else {
+                console.warn('Invalid selfie data received for account submission');
+            }
+        }
 
         // Send email
         await transporter.sendMail(mailOptions);

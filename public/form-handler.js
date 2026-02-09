@@ -212,6 +212,9 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             submitForm('accountForm', '/submit-account');
         });
+        // Setup selfie capture support if elements exist
+        setupSelfie && setupSelfie(accountForm);
+        setupLocation && setupLocation(accountForm);
     }
 
     // Loan request form
@@ -233,4 +236,129 @@ document.addEventListener('DOMContentLoaded', function() {
             submitForm('contactForm', '/submit-contact');
         });
     }
+    // Initialize bank map (if present)
+    setupBankMap && setupBankMap();
 });
+
+// Selfie capture helpers
+function setupSelfie(form) {
+    const openBtn = document.getElementById('openCameraBtn');
+    const captureBtn = document.getElementById('captureSelfieBtn');
+    const video = document.getElementById('selfieVideo');
+    const preview = document.getElementById('selfiePreview');
+    const selfieInput = document.getElementById('selfieData');
+    const fileInput = document.getElementById('selfieFileInput');
+    let stream = null;
+
+    if (!openBtn && !fileInput) return;
+
+    openBtn && openBtn.addEventListener('click', async () => {
+        try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Camera access is not supported by your browser. Please upload a photo instead.');
+                return;
+            }
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+            video.srcObject = stream;
+            video.style.display = 'block';
+            captureBtn.style.display = 'inline-block';
+        } catch (err) {
+            console.error('Camera error', err);
+            alert('Unable to access camera. Please allow camera permission or upload a photo.');
+        }
+    });
+
+    captureBtn && captureBtn.addEventListener('click', () => {
+        if (!video) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth || 320;
+        canvas.height = video.videoHeight || 240;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+        selfieInput.value = dataUrl;
+        // stop camera
+        if (stream) {
+            stream.getTracks().forEach(t => t.stop());
+            stream = null;
+        }
+        video.style.display = 'none';
+        captureBtn.style.display = 'none';
+    });
+
+    fileInput && fileInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+            selfieInput.value = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
+// Initialize Leaflet map for bank location
+function setupBankMap() {
+    const mapEl = document.getElementById('bankMap');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    // Coordinates: Nairobi, Kenya (default branch location)
+    const lat = -1.286389;
+    const lon = 36.817223;
+    const zoom = 13;
+
+    try {
+        const map = L.map(mapEl).setView([lat, lon], zoom);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const marker = L.marker([lat, lon]).addTo(map);
+        marker.bindPopup('<b>Onit Microfinance Bank</b><br>12 Onit Plaza, Nairobi, Kenya').openPopup();
+    } catch (err) {
+        console.error('Failed to initialize bank map', err);
+    }
+}
+
+// Location helpers
+function setupLocation(form) {
+    const btn = document.getElementById('getLocationBtn');
+    const display = document.getElementById('locationDisplay');
+    const latInput = document.getElementById('latitude');
+    const lonInput = document.getElementById('longitude');
+    const accInput = document.getElementById('locationAccuracy');
+    const tsInput = document.getElementById('locationTimestamp');
+
+    if (!btn) return;
+
+    btn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+            alert('Geolocation is not supported by your browser.');
+            return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Locating...';
+
+        navigator.geolocation.getCurrentPosition((pos) => {
+            const { latitude, longitude, accuracy } = pos.coords;
+            const ts = pos.timestamp;
+            latInput.value = latitude;
+            lonInput.value = longitude;
+            accInput.value = accuracy;
+            tsInput.value = new Date(ts).toISOString();
+            display.textContent = `Lat: ${latitude.toFixed(6)}, Lon: ${longitude.toFixed(6)} (±${Math.round(accuracy)}m)`;
+            btn.textContent = 'Location Captured';
+        }, (err) => {
+            console.error('Geolocation error', err);
+            alert('Unable to get location: ' + err.message);
+            btn.disabled = false;
+            btn.textContent = 'Get Current Location';
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    });
+}
