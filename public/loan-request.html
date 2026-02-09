@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Request - Onit Microfinance Bank</title>
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="shortcut icon" href="/favicon.svg?v=2">
+    <meta name="theme-color" content="#0ea5e9">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Onit Microfinance Bank</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="account-opening.html">Account Opening</a></li>
+                <li><a href="loan-request.html" class="active">Loan Request</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Apply for a Loan</h1>
+        <p>Quick and easy loan application process - Fast approvals for your financial needs</p>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <form id="loanForm" class="application-form">
+                    <!-- Personal Information -->
+                    <fieldset>
+                        <legend>Personal Information</legend>
+                        <div class="form-group">
+                            <label for="loanFullName">Full Name *</label>
+                            <input type="text" id="loanFullName" name="fullName" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="loanEmail">Email Address *</label>
+                                <input type="email" id="loanEmail" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="loanPhone">Phone Number *</label>
+                                <input type="tel" id="loanPhone" name="phone" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loanAddress">Current Address *</label>
+                            <input type="text" id="loanAddress" name="address" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Employment Information -->
+                    <fieldset>
+                        <legend>Employment Information</legend>
+                        <div class="form-group">
+                            <label for="employerName">Employer Name *</label>
+                            <input type="text" id="employerName" name="employerName" required>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jobTitle">Job Title *</label>
+                                <input type="text" id="jobTitle" name="jobTitle" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="yearsEmployed">Years Employed *</label>
+                                <input type="number" id="yearsEmployed" name="yearsEmployed" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyIncome">Monthly Gross Income *</label>
+                            <input type="number" id="monthlyIncome" name="monthlyIncome" required>
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Loan Details -->
+                    <fieldset>
+                        <legend>Loan Details</legend>
+                        <div class="form-group">
+                            <label for="loanType">Loan Type *</label>
+                            <select id="loanType" name="loanType" required>
+                                <option value="">-- Select Loan Type --</option>
+                                <option value="personal">Personal Loan</option>
+                                <option value="home">Home Loan</option>
+                                <option value="auto">Auto Loan</option>
+                                <option value="business">Business Loan</option>
+                                <option value="education">Education Loan</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="loanAmount">Loan Amount Requested (USD) *</label>
+                                <input type="number" id="loanAmount" name="loanAmount" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="loanTerm">Loan Term (Months) *</label>
+                                <input type="number" id="loanTerm" name="loanTerm" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loanPurpose">Purpose of Loan *</label>
+                            <textarea id="loanPurpose" name="loanPurpose" rows="4" required></textarea>
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Financial Information -->
+                    <fieldset>
+                        <legend>Financial Information</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="existingDebts">Existing Monthly Debts (USD) *</label>
+                                <input type="number" id="existingDebts" name="existingDebts" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="creditScore">Approximate Credit Score *</label>
+                                <input type="number" id="creditScore" name="creditScore" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="downPayment">Down Payment Available (USD)</label>
+                            <input type="number" id="downPayment" name="downPayment">
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Collateral Information (for home/auto loans) -->
+                    <fieldset>
+                        <legend>Collateral Information (if applicable)</legend>
+                        <div class="form-group">
+                            <label for="collateralType">Collateral Type</label>
+                            <input type="text" id="collateralType" name="collateralType" placeholder="e.g., Property, Vehicle">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="collateralValue">Estimated Collateral Value (USD)</label>
+                            <input type="number" id="collateralValue" name="collateralValue">
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- References -->
+                    <fieldset>
+                        <legend>References</legend>
+                        <div class="form-group">
+                            <label for="reference1Name">Reference 1 Name</label>
+                            <input type="text" id="reference1Name" name="reference1Name">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reference1Contact">Reference 1 Contact Number</label>
+                            <input type="tel" id="reference1Contact" name="reference1Contact">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reference2Name">Reference 2 Name</label>
+                            <input type="text" id="reference2Name" name="reference2Name">
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reference2Contact">Reference 2 Contact Number</label>
+                            <input type="tel" id="reference2Contact" name="reference2Contact">
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Consent -->
+                    <fieldset>
+                        <legend>Consent & Declaration</legend>
+                        <div class="form-check">
+                            <input type="checkbox" id="loanTermsAccept" name="termsAccept" required>
+                            <label for="loanTermsAccept">I agree to the Loan Terms & Conditions *</label>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="loanPrivacyAccept" name="privacyAccept" required>
+                            <label for="loanPrivacyAccept">I accept the Privacy Policy *</label>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="truthDeclaration" name="truthDeclaration" required>
+                            <label for="truthDeclaration">I declare that the information provided is true and accurate *</label>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="creditCheck" name="creditCheck" required>
+                            <label for="creditCheck">I authorize a credit check to be performed *</label>
+                            <span class="error-message"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Loan Application</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+
+                    <!-- Status Message -->
+                    <div id="statusMessage" class="status-message" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Onit Microfinance Bank is a leading microfinance institution committed to providing secure, accessible financial services to underserved communities.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@onitmicrofinance.com<br>Phone: +254709567000</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Onit Microfinance Bank. All rights reserved. | Secure Microfinance Solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="form-handler.js"></script>
+</body>
+</html>
